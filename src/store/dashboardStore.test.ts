@@ -61,7 +61,7 @@ describe('dashboard store', () => {
 
   it('saves the layout to localStorage and resets to the JSON defaults', () => {
     store().addWidget({ categoryId: 'cspm', name: 'Saved Widget', text: 'kept' })
-    expect(localStorage.getItem('cnapp-dashboard-v1')).toContain('Saved Widget')
+    expect(localStorage.getItem('cnapp-dashboard')).toContain('Saved Widget')
 
     store().resetDashboard()
     expect(store().categories).toEqual(buildCategories(seed))

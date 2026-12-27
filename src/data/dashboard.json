@@ -14,8 +14,16 @@
             "type": "donut",
             "totalLabel": "Total",
             "segments": [
-              { "label": "Connected", "value": 2, "color": "#5578ff" },
-              { "label": "Not Connected", "value": 2, "color": "#dbe5ff" }
+              {
+                "label": "Connected",
+                "value": 2,
+                "color": "#5578ff"
+              },
+              {
+                "label": "Not Connected",
+                "value": 2,
+                "color": "#e1ebff"
+              }
             ]
           }
         },
@@ -27,10 +35,26 @@
             "type": "donut",
             "totalLabel": "Total",
             "segments": [
-              { "label": "Failed", "value": 1689, "color": "#b42318" },
-              { "label": "Warning", "value": 681, "color": "#f5c518" },
-              { "label": "Not available", "value": 36, "color": "#d0d5dd" },
-              { "label": "Passed", "value": 7253, "color": "#1f9d57" }
+              {
+                "label": "Failed",
+                "value": 1689,
+                "color": "#b9140f"
+              },
+              {
+                "label": "Warning",
+                "value": 681,
+                "color": "#fad732"
+              },
+              {
+                "label": "Not available",
+                "value": 36,
+                "color": "#d2d7dc"
+              },
+              {
+                "label": "Passed",
+                "value": 7253,
+                "color": "#19a55a"
+              }
             ]
           }
         }
@@ -45,13 +69,17 @@
           "id": "namespace-alerts",
           "name": "Top 5 Namespace Specific Alerts",
           "text": "Namespaces that raised the most runtime alerts.",
-          "chart": { "type": "empty" }
+          "chart": {
+            "type": "empty"
+          }
         },
         {
           "id": "workload-alerts",
           "name": "Workload Alerts",
           "text": "Runtime alerts grouped by workload.",
-          "chart": { "type": "empty" }
+          "chart": {
+            "type": "empty"
+          }
         }
       ]
     },
@@ -69,10 +97,26 @@
             "total": 1470,
             "totalLabel": "Total Vulnerabilities",
             "segments": [
-              { "label": "Critical", "value": 9, "color": "#7a1410" },
-              { "label": "High", "value": 150, "color": "#c9352b" },
-              { "label": "Medium", "value": 772, "color": "#e8923a" },
-              { "label": "Low", "value": 539, "color": "#f2c94c" }
+              {
+                "label": "Critical",
+                "value": 9,
+                "color": "#7d1414"
+              },
+              {
+                "label": "High",
+                "value": 150,
+                "color": "#d2322d"
+              },
+              {
+                "label": "Medium",
+                "value": 772,
+                "color": "#eb8c32"
+              },
+              {
+                "label": "Low",
+                "value": 539,
+                "color": "#f5c83c"
+              }
             ]
           }
         },
@@ -85,11 +129,31 @@
             "total": 2,
             "totalLabel": "Total Images",
             "segments": [
-              { "label": "Critical", "value": 2, "color": "#7a1410" },
-              { "label": "High", "value": 2, "color": "#c9352b" },
-              { "label": "Medium", "value": 2, "color": "#e8923a" },
-              { "label": "Low", "value": 1, "color": "#f2c94c" },
-              { "label": "Unknown", "value": 1, "color": "#b5b8c0" }
+              {
+                "label": "Critical",
+                "value": 2,
+                "color": "#7d1414"
+              },
+              {
+                "label": "High",
+                "value": 2,
+                "color": "#d2322d"
+              },
+              {
+                "label": "Medium",
+                "value": 2,
+                "color": "#eb8c32"
+              },
+              {
+                "label": "Low",
+                "value": 1,
+                "color": "#f5c83c"
+              },
+              {
+                "label": "Unknown",
+                "value": 1,
+                "color": "#b4b9c3"
+              }
             ]
           }
         }

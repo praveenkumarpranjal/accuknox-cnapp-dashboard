@@ -1,6 +1,6 @@
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import App from './App'
 
 const section = (name: string) => screen.getByRole('region', { name })
@@ -27,7 +27,7 @@ describe('dashboard page', () => {
     await user.type(within(dialog).getByLabelText('Widget text'), 'Restarts in the last day')
     await user.click(within(dialog).getByRole('button', { name: 'Confirm' }))
 
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
     const card = within(section('CWPP Dashboard')).getByRole('article', { name: 'Pod Restarts' })
     expect(within(card).getByText('Restarts in the last day')).toBeInTheDocument()
   })
@@ -48,7 +48,9 @@ describe('dashboard page', () => {
 
     await user.click(screen.getByRole('button', { name: 'Remove Workload Alerts' }))
 
-    expect(screen.queryByRole('article', { name: 'Workload Alerts' })).not.toBeInTheDocument()
+    await waitFor(() =>
+      expect(screen.queryByRole('article', { name: 'Workload Alerts' })).not.toBeInTheDocument(),
+    )
   })
 
   it('removes a widget by unchecking it in the panel, and adds it back by checking it', async () => {
@@ -58,7 +60,10 @@ describe('dashboard page', () => {
     await user.click(screen.getByRole('button', { name: 'Add widget to CSPM Executive Dashboard' }))
     await user.click(screen.getByRole('checkbox', { name: 'Cloud Accounts' }))
     await user.click(screen.getByRole('button', { name: 'Confirm' }))
-    expect(screen.queryByRole('article', { name: 'Cloud Accounts' })).not.toBeInTheDocument()
+    await waitFor(() =>
+      expect(screen.queryByRole('article', { name: 'Cloud Accounts' })).not.toBeInTheDocument(),
+    )
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
 
     await user.click(screen.getByRole('button', { name: 'Add widget to CSPM Executive Dashboard' }))
     expect(screen.getByRole('checkbox', { name: 'Cloud Accounts' })).not.toBeChecked()
@@ -84,11 +89,29 @@ describe('dashboard page', () => {
 
     await user.type(screen.getByRole('searchbox', { name: 'Search widgets' }), 'alerts')
 
-    expect(screen.getAllByRole('article').map((card) => card.getAttribute('aria-label'))).toEqual([
-      'Top 5 Namespace Specific Alerts',
-      'Workload Alerts',
-    ])
+    await waitFor(() =>
+      expect(screen.getAllByRole('article').map((card) => card.getAttribute('aria-label'))).toEqual([
+        'Top 5 Namespace Specific Alerts',
+        'Workload Alerts',
+      ]),
+    )
     expect(screen.getByRole('status')).toHaveTextContent('2 widgets match “alerts”.')
+  })
+
+  it('resets to the default widgets from the more-actions menu', async () => {
+    const user = userEvent.setup()
+    vi.spyOn(window, 'confirm').mockReturnValue(true)
+    render(<App />)
+
+    await user.click(screen.getByRole('button', { name: 'Remove Workload Alerts' }))
+    await waitFor(() =>
+      expect(screen.queryByRole('article', { name: 'Workload Alerts' })).not.toBeInTheDocument(),
+    )
+
+    await user.click(screen.getByRole('button', { name: 'More actions' }))
+    await user.click(screen.getByRole('menuitem', { name: 'Reset dashboard' }))
+
+    expect(await screen.findByRole('article', { name: 'Workload Alerts' })).toBeInTheDocument()
   })
 
   it('searches the list of all widgets inside the panel', async () => {

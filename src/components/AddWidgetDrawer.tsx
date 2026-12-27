@@ -1,4 +1,6 @@
+import { motion } from 'motion/react'
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { EASE, SPRING } from '../lib/motion'
 import { matchesQuery } from '../lib/search'
 import { MAX_NAME_LENGTH, MAX_TEXT_LENGTH, useDashboardStore } from '../store/dashboardStore'
 import type { NewWidget } from '../types'
@@ -126,12 +128,29 @@ export function AddWidgetDrawer({ initialCategoryId, onClose }: Props) {
   }
 
   return (
-    <div className="drawer-backdrop" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
-      <div className="drawer" role="dialog" aria-modal="true" aria-labelledby={titleId} ref={panelRef}>
+    <motion.div
+      className="drawer-backdrop"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.25, ease: EASE }}
+      onMouseDown={(event) => event.target === event.currentTarget && onClose()}
+    >
+      <motion.div
+        className="drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        ref={panelRef}
+        initial={{ x: '100%' }}
+        animate={{ x: 0 }}
+        exit={{ x: '100%', transition: { duration: 0.28, ease: EASE } }}
+        transition={SPRING}
+      >
         <header className="drawer-head">
           <h2 id={titleId}>Add Widget</h2>
           <button type="button" className="icon-button on-dark" onClick={onClose} aria-label="Close">
-            <CloseIcon size={16} />
+            <CloseIcon size={16} weight="bold" aria-hidden="true" />
           </button>
         </header>
 
@@ -152,12 +171,15 @@ export function AddWidgetDrawer({ initialCategoryId, onClose }: Props) {
                 data-autofocus={category.id === initialCategoryId || (index === 0 && !initialCategoryId) ? '' : undefined}
               >
                 {category.shortName}
+                {category.id === activeId && (
+                  <motion.span layoutId="tab-underline" className="tab-underline" transition={SPRING} />
+                )}
               </button>
             ))}
           </div>
 
           <label className="search-field drawer-search">
-            <SearchIcon size={14} />
+            <SearchIcon size={15} aria-hidden="true" />
             <span className="sr-only">Search all widgets</span>
             <input
               type="search"
@@ -174,8 +196,13 @@ export function AddWidgetDrawer({ initialCategoryId, onClose }: Props) {
               </p>
             ) : (
               <ul className="check-list">
-                {rows.items.map((row) => (
-                  <li key={row.id}>
+                {rows.items.map((row, index) => (
+                  <motion.li
+                    key={row.id}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.35, ease: EASE, delay: Math.min(index, 8) * 0.03 }}
+                  >
                     {row.isNew ? (
                       <div className="check-row">
                         <input type="checkbox" checked readOnly aria-label={row.name} tabIndex={-1} />
@@ -188,7 +215,7 @@ export function AddWidgetDrawer({ initialCategoryId, onClose }: Props) {
                           aria-label={`Discard ${row.name}`}
                           onClick={() => setPending((list) => list.filter((widget) => widget.tempId !== row.id))}
                         >
-                          <CloseIcon size={12} />
+                          <CloseIcon size={12} weight="bold" aria-hidden="true" />
                         </button>
                       </div>
                     ) : (
@@ -202,7 +229,7 @@ export function AddWidgetDrawer({ initialCategoryId, onClose }: Props) {
                         {rows.searching && <span className="tag muted">{row.categoryName}</span>}
                       </label>
                     )}
-                  </li>
+                  </motion.li>
                 ))}
               </ul>
             )}
@@ -249,20 +276,20 @@ export function AddWidgetDrawer({ initialCategoryId, onClose }: Props) {
               />
             </label>
             <button type="submit" className="button button-outline">
-              <PlusIcon size={14} /> Add to list
+              <PlusIcon size={13} weight="bold" aria-hidden="true" /> Add to list
             </button>
           </form>
         </div>
 
         <footer className="drawer-foot">
-          <button type="button" className="button button-outline" onClick={onClose}>
+          <button type="button" className="button button-navy-outline" onClick={onClose}>
             Cancel
           </button>
           <button type="button" className="button button-primary" onClick={confirm}>
             Confirm
           </button>
         </footer>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   )
 }

@@ -102,10 +102,12 @@ export const useDashboardStore = create<DashboardState>()(
       resetDashboard: () => set({ categories: buildCategories(seed), query: '' }),
     }),
     {
-      name: 'cnapp-dashboard-v1',
-      version: 1,
+      name: 'cnapp-dashboard',
+      version: 3,
       // Only the dashboard layout is saved. The search text starts empty on each visit.
       partialize: (state) => ({ categories: state.categories }),
+      // Layouts saved by earlier versions used different chart colours, so start from the JSON again.
+      migrate: (persisted, version) => (version < 3 ? {} : persisted) as Pick<DashboardState, 'categories'>,
     },
   ),
 )
