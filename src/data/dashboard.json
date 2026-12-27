@@ -1,0 +1,111 @@
+{
+  "title": "CNAPP Dashboard",
+  "categories": [
+    {
+      "id": "cspm",
+      "name": "CSPM Executive Dashboard",
+      "shortName": "CSPM",
+      "widgets": [
+        {
+          "id": "cloud-accounts",
+          "name": "Cloud Accounts",
+          "text": "Cloud accounts linked to the platform, split by connection status.",
+          "chart": {
+            "type": "donut",
+            "totalLabel": "Total",
+            "segments": [
+              { "label": "Connected", "value": 2, "color": "#5578ff" },
+              { "label": "Not Connected", "value": 2, "color": "#dbe5ff" }
+            ]
+          }
+        },
+        {
+          "id": "cloud-account-risk",
+          "name": "Cloud Account Risk Assessment",
+          "text": "Results of posture checks across all connected cloud accounts.",
+          "chart": {
+            "type": "donut",
+            "totalLabel": "Total",
+            "segments": [
+              { "label": "Failed", "value": 1689, "color": "#b42318" },
+              { "label": "Warning", "value": 681, "color": "#f5c518" },
+              { "label": "Not available", "value": 36, "color": "#d0d5dd" },
+              { "label": "Passed", "value": 7253, "color": "#1f9d57" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cwpp",
+      "name": "CWPP Dashboard",
+      "shortName": "CWPP",
+      "widgets": [
+        {
+          "id": "namespace-alerts",
+          "name": "Top 5 Namespace Specific Alerts",
+          "text": "Namespaces that raised the most runtime alerts.",
+          "chart": { "type": "empty" }
+        },
+        {
+          "id": "workload-alerts",
+          "name": "Workload Alerts",
+          "text": "Runtime alerts grouped by workload.",
+          "chart": { "type": "empty" }
+        }
+      ]
+    },
+    {
+      "id": "registry",
+      "name": "Registry Scan",
+      "shortName": "Image",
+      "widgets": [
+        {
+          "id": "image-risk",
+          "name": "Image Risk Assessment",
+          "text": "Vulnerabilities found in scanned container images, by severity.",
+          "chart": {
+            "type": "bar",
+            "total": 1470,
+            "totalLabel": "Total Vulnerabilities",
+            "segments": [
+              { "label": "Critical", "value": 9, "color": "#7a1410" },
+              { "label": "High", "value": 150, "color": "#c9352b" },
+              { "label": "Medium", "value": 772, "color": "#e8923a" },
+              { "label": "Low", "value": 539, "color": "#f2c94c" }
+            ]
+          }
+        },
+        {
+          "id": "image-security",
+          "name": "Image Security Issues",
+          "text": "Security issues found in scanned container images, by severity.",
+          "chart": {
+            "type": "bar",
+            "total": 2,
+            "totalLabel": "Total Images",
+            "segments": [
+              { "label": "Critical", "value": 2, "color": "#7a1410" },
+              { "label": "High", "value": 2, "color": "#c9352b" },
+              { "label": "Medium", "value": 2, "color": "#e8923a" },
+              { "label": "Low", "value": 1, "color": "#f2c94c" },
+              { "label": "Unknown", "value": 1, "color": "#b5b8c0" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ticket",
+      "name": "Ticket",
+      "shortName": "Ticket",
+      "widgets": [
+        {
+          "id": "open-tickets",
+          "name": "Open Tickets",
+          "text": "12 tickets are open. 4 are waiting on the security team and 8 are assigned to service owners."
+        }
+      ]
+    }
+  ]
+}
